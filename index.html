@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WukongBook</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Header -->
+  <header class="bg-white shadow">
+    <div class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+      <h1 class="text-2xl font-bold">WukongBook</h1>
+      <input type="text" id="search" placeholder="Cari ebook..." class="w-80 rounded-md border px-3 py-2 text-sm shadow-sm">
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-6xl mx-auto px-6 py-8">
+    <section>
+      <p class="mb-4 text-sm text-gray-600" id="count">1 ebook buat masa ini</p>
+      <div id="ebook-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        
+        <!-- Contoh kad ebook -->
+        <article class="bg-white rounded-2xl shadow p-4">
+          <img src="c:\Users\User\Downloads\ChatGPT Image Aug 9, 2025, 08_31_08 PM.png" alt="Ebook" class="w-full rounded-md mb-3 object-cover h-56 mx-auto">
+          <h2 class="text-lg font-semibold">hezriend stories</h2>
+          <p class="text-sm text-gray-600 mb-2">wukongbook</p>
+          <p class="text-sm text-gray-700 mb-4">hi,nama aku hezriend, aku menetap dekat malaysia sabah,dan umur aku 12 tahun,semasa aku berada di sekolah aku bercerita dengan kawan aku seperti biasa,sampai la satu tahap kami rancang untuk jalan-jalan ke mall yang bernama center point (CP) ,tidak lama kemudian (KRIK!!),lonceng sekolah pun berbunyi yang menandakan masa untuk balik,dengan lekas kami menyusun peralatan sekolah,berterima kasih dengan cikgu lalu balik,pada malamnya...</p>
+          <div class="flex gap-2">
+            <a href="cerita-hezriend.html" class="flex-1 rounded-lg px-3 py-2 border text-sm hover:bg-gray-50 text-center">Lihat</a>
+            <a href="#" class="rounded-lg px-3 py-2 border bg-blue-600 text-white text-sm text-center">Muat turun</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-12 text-center text-sm text-gray-600">
+      <p>© 2025 WukongBook. Semua hak cipta terpelihara.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Fungsi carian
+    const searchInput = docume
+nt.getElementById('search');
+    const ebookList = document.getElementById('ebook-list');
+    const countText = document.getElementById('count');
+
+    searchInput.addEventListener('input', function() {
+      const query = this.value.toLowerCase();
+      let visibleCount = 0;
+      ebookList.querySelectorAll('article').forEach(card => {
+        const title = card.querySelector('h2').textContent.toLowerCase();
+        const author = card.querySelector('p').textContent.toLowerCase();
+        if (title.includes(query) || author.includes(query)) {
+          card.style.display = '';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      countText.textContent = visibleCount + ' ebook dijumpai';
+    });
+
+    // Kira ebook masa load
+    countText.textContent = ebookList.querySelectorAll('article').length + ' ebook buat masa ini';
+  </script>
+
+</body>
+</html>
